@@ -1,0 +1,12 @@
+@use '../../styles/variables' as v;
+
+img {
+  border: 2px solid v.$border;
+  border-radius: 8px;
+  width: 100%;
+  height: auto;
+}
+
+.default {
+  box-shadow: 0 4px 6px v.$shadow;
+}
