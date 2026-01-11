@@ -1,0 +1,25 @@
+// Hauptfarben
+$primary:      #5a7cff;   // Dezentes Blau für Buttons, Akzente
+$accent:       #3ec6a8;   // Sanftes Türkis für Highlights
+$secondary:    #e57373;   // Mildes Rot für Warnungen
+
+// Hintergrund & Flächen
+$background:   #20232a;   // Haupt-Hintergrund (dunkel, weniger hart)
+$surface:      #282c34;   // Karten, Panels
+
+// Textfarben
+$text-primary:   #f5f6fa;   // Standard-Text (hell, aber nicht reinweiß)
+$text-secondary: #b0b3b8;   // Sekundärtext, Hinweise
+
+// Statusfarben
+$error:   #e57373;
+$success: #6fcf97;
+
+// Border & Schatten
+$border:  #353945;
+$shadow:  0 2px 12px 0 rgba(90,124,255,0.08);
+
+// Glassmorphism (optional)
+$glass-blur:  12px;
+$glass-bg:    rgba(255,255,255,0.03);
+$glass-border: rgba(255,255,255,0.10);
