@@ -1,0 +1,25 @@
+@use '../../styles/variables' as v;
+
+checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid v.$border;
+  border-radius: 4px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  color: v.$text-primary;
+}
+
+.primary-checkbox {
+  accent-color: v.$primary;
+}
+
+.secondary-checkbox {
+  accent-color: v.$secondary;
+}

@@ -1,8 +1,8 @@
 import './Button.scss';
 
-export default function Button({ label, variant, onClick }) {
+export default function Button({ label = '', variant = '', onClick, type = 'button' }) {
   return (
-    <button className={`btn ${variant}`} onClick={onClick}>
+    <button type={type} className={`btn ${variant}`} onClick={onClick}>
       {label}
     </button>
   );

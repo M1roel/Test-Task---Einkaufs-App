@@ -5,8 +5,12 @@ import Headline from './components/atoms/Headline.jsx'
 import Image from './components/atoms/Image.jsx'
 import Input from './components/atoms/Input.jsx'
 import Searchbar from './components/molecules/Searchbar.jsx'
+import Checkbox from './components/atoms/Checkbox.jsx'
 
 function App() {
+  const [acceptTerms, setAcceptTerms] = useState(false)
+  const [subscribe, setSubscribe] = useState(false)
+
   return (
     <div>
       <Text variant='primary-text'>Hello, world!</Text>
@@ -19,7 +23,19 @@ function App() {
       <Input type='password' placeholder='Password...' />
       <Input variant='primary-input' placeholder='Primary Input' />
       <Input variant='secondary-input' placeholder='Secondary Input' />   
-      <Searchbar placeholder='Search items...' buttonText='Search' onSearch={(query) => alert(`Searching for: ${query}`)} />   
+      <Searchbar placeholder='Search items...' label='Search' onSearch={(query) => alert(`Searching for: ${query}`)} />  
+      <Checkbox
+        label='Accept Terms'
+        variant='primary-checkbox'
+        checked={acceptTerms}
+        onChange={(e) => setAcceptTerms(e.target.checked)}
+      />
+      <Checkbox
+        label='Subscribe to Newsletter'
+        variant='secondary-checkbox'
+        checked={subscribe}
+        onChange={(e) => setSubscribe(e.target.checked)}
+      /> 
     </div>
   )
 }

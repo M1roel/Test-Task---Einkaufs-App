@@ -1,6 +1,7 @@
 import Input from '../atoms/Input';
 import Button from '../atoms/Button.jsx';
 import './Searchbar.scss';
+import { Children } from 'react';
 
 export default function Searchbar({ placeholder = 'Search...', label = 'Go', onSearch }) {
 
@@ -15,7 +16,7 @@ export default function Searchbar({ placeholder = 'Search...', label = 'Go', onS
     return (
         <form className="searchbar" onSubmit={handleSearch}>
             <Input type="text" name="searchInput" placeholder={placeholder} variant="search-input" />
-            <Button  variant="primary-btn">{label}</Button>
+            <Button type="submit" label={label} variant="primary-btn" />
         </form>
     );
 }   
