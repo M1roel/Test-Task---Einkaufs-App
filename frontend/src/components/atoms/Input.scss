@@ -1,0 +1,16 @@
+@use '../../styles/variables' as v;
+
+input {
+  border: 2px solid v.$border;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 1rem;
+}
+
+.primary-input {
+  border-color: v.$primary;
+}
+
+.secondary-input {
+  border-color: v.$secondary;
+}

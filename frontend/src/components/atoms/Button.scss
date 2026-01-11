@@ -9,11 +9,11 @@
     transition: background-color 0.3s ease;
 }
 
-.primary {    
+.primary-btn {    
     background-color: v.$primary;
     color: v.$text-primary;
 
     &:hover {
-        background-color: darken(v.$primary, 10%);
+        background-color: v.$accent;
     }
 }
