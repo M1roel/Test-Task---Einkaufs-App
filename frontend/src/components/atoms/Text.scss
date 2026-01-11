@@ -1,0 +1,15 @@
+@use '../../styles/variables' as v;
+
+p, span {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+}
+
+.primary {
+  color: v.$text-primary;
+  font-size: 2rem;
+}
+
+.secondary {
+  color: v.$text-secondary;
+}

@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import './App.scss'
+import Text from './components/atoms/Text'
 
 function App() {
   return (
     <div>
-      {/* App content */}
+      <Text variant="primary">Hello, world!</Text>
     </div>
   )
 }
