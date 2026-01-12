@@ -1,24 +1,24 @@
 @use '../../styles/variables' as v;
 
-p, span {
+.text {
   font-family: 'Nunito', sans-serif;
   font-size: 1.5rem;
-}
 
-.primary-text {
-  color: v.$text-primary;
-}
+  &--primary {
+    color: v.$text-primary;
+  }
 
-.secondary-text {
-  color: v.$text-secondary;
-  font-size: 1rem;
-}
+  &--secondary {
+    color: v.$text-secondary;
+    font-size: 1rem;
+  }
 
-.item-unchecked {
-  color: v.$text-primary;
-}
+  &--unchecked {
+    color: v.$text-primary;
+  }
 
-.item-checked {
-  color: v.$text-secondary;
-  text-decoration: line-through;
+  &--checked {
+    color: v.$text-secondary;
+    text-decoration: line-through;
+  }
 }

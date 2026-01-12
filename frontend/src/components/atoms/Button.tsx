@@ -7,9 +7,18 @@ type ButtonProps = {
   type?: 'button' | 'submit' | 'reset';
 };
 
-export default function Button({ children, variant = '', onClick, type = 'button' }: ButtonProps) {
+export default function Button({
+  children,
+  variant = '',
+  onClick,
+  type = 'button',
+}: ButtonProps) {
   return (
-    <button type={type} className={`btn ${variant}`} onClick={onClick}>
+    <button
+      type={type}
+      className={variant ? `button button--${variant}` : 'button'}
+      onClick={onClick}
+    >
       {children}
     </button>
   );

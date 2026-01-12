@@ -16,7 +16,7 @@ export default function Input({
   return (
     <input
       name={name}
-      className={`input ${variant}`}
+      className={variant ? `input input--${variant}` : 'input'}
       type={type}
       placeholder={placeholder}
     />

@@ -52,14 +52,14 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
   return (
     <div className="shopping-list-card">
       <Headline level={2}>{title}</Headline>
-      <section className="shopping-list-main">
+      <section className="shopping-list-card__main">
         <AddItemForm
           name="new-item"
           placeholder="Neues Produkt hinzufügen..."
           buttonText="Hinzufügen"
           onSubmit={handleAddItem}
         />
-        <div className="shopping-list-items-main">
+        <div className="shopping-list-card__items-container">
           <div className="shopping-list-items">
             {items.map((item) => (
               <ShoppingListItem

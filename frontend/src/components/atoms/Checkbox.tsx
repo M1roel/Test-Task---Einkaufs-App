@@ -14,10 +14,10 @@ export default function Checkbox({
   variant = '',
 }: CheckboxProps) {
   return (
-    <label className={`checkbox-container ${variant}`}>
+    <label className={variant ? `checkbox checkbox--${variant}` : 'checkbox'}>
       {label}
       <input type="checkbox" checked={checked} onChange={onChange} />
-      <span className="checkmark"></span>
+      <span className="checkbox__checkmark"></span>
     </label>
   );
 }

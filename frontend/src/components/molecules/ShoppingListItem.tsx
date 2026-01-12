@@ -25,10 +25,10 @@ export default function ShoppingListItem({
         checked={checked}
         onChange={(e) => onToggle(id, e.target.checked)}
       />
-      <Text variant={checked ? 'item-checked' : 'item-unchecked'}>{name}</Text>
+      <Text variant={checked ? 'checked' : 'unchecked'}>{name}</Text>
       <Button
         type="button"
-        variant="delete-btn"
+        variant="delete"
         onClick={() => onDelete(id)}
       >
         <svg

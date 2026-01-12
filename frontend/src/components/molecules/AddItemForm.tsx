@@ -28,9 +28,14 @@ export default function AddItemForm({
 
   return (
     <form className="add-item-form" onSubmit={handleSubmit}>
-      <Input name={name} type="text" variant="primary-input" placeholder={placeholder} />
+      <Input
+        name={name}
+        type="text"
+        variant="primary"
+        placeholder={placeholder}
+      />
 
-      <Button type="submit" variant="primary-btn">
+      <Button type="submit" variant="primary">
         {buttonText}
       </Button>
     </form>

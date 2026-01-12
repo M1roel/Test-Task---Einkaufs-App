@@ -1,18 +1,18 @@
 @use '../../styles/variables' as v;
 
-.checkbox-container {
+.checkbox {
   align-items: center;
   color: v.$text-primary;
   display: flex;
   font-family: 'Nunito', sans-serif;
   font-size: 1rem;
   gap: 0.5rem;
-}
 
-.primary-checkbox {
-  accent-color: v.$primary;
-}
+  &--primary {
+    accent-color: v.$primary;
+  }
 
-.secondary-checkbox {
-  accent-color: v.$secondary;
+  &--secondary {
+    accent-color: v.$secondary;
+  }
 }

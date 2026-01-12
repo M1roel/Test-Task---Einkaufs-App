@@ -6,5 +6,7 @@ type TextProps = {
 };
 
 export default function Text({ children, variant = 'primary' }: TextProps) {
-  return <p className={variant}>{children}</p>;
+  return (
+    <p className={variant ? `text text--${variant}` : 'text'}>{children}</p>
+  );
 }
