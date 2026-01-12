@@ -10,10 +10,19 @@
 }
 
 .primary-btn {    
-    background-color: v.$primary;
+    background-color: v.$web3-primary;
     color: v.$text-primary;
 
     &:hover {
-        background-color: v.$accent;
+        background-color: v.$web3-primary-hover;
+    }
+}
+
+.delete-btn {
+    background-color: v.$web3-error;
+    color: v.$text-primary;
+
+    &:hover {
+        background-color: v.$web3-error-hover;
     }
 }
