@@ -1,13 +1,13 @@
+import { useState } from 'react';
 import './ShoppingListCard.scss';
 import Headline from '../atoms/Headline';
 import AddItemForm from '../molecules/AddItemForm';
 import ShoppingListItem from '../molecules/ShoppingListItem';
-import Text from '../atoms/Text';
 import ListFooter from '../molecules/ListFooter';
-import { useState } from 'react';
 
 type ShoppingListCardProps = {
   title: string;
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
 type ShoppingItem = {
@@ -21,7 +21,7 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
     { id: 'demo-1', name: 'Käse', checked: false },
     { id: 'demo-2', name: 'Wurst', checked: false },
     { id: 'demo-3', name: 'Butter', checked: false },
-    { id: 'demo-4', name: 'Brot', checked: false },
+    { id: 'demo-4', name: 'Brot', checked: false }
   ]);
 
   const handleAddItem = (name: string) => {
@@ -45,7 +45,7 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
 
   return (
     <div className="shopping-list-card">
-      <Headline variant="h2">{title}</Headline>
+      <Headline level={2}>{title}</Headline>
       <section className="shopping-list-main">
         <AddItemForm
           name="new-item"
@@ -53,7 +53,6 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
           buttonText="Hinzufügen"
           onSubmit={handleAddItem}
         />
-        <section className="shopping-list-items-section">
           <div className="shopping-list-items">
             {items.map((item) => (
               <ShoppingListItem
@@ -66,7 +65,6 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
               />
             ))}
           </div>
-        </section>
         <ListFooter itemCount={items.length} />
       </section>
     </div>

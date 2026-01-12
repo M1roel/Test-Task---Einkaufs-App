@@ -2,10 +2,15 @@
 
 .shopping-list-item {
     align-items: center;
+    border-top: 2px solid v.$glass-bg;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     height: 36px;
-    margin: 8px 0;
+    padding: 24px 0;
     width: 100%;
+
+    &:last-child {
+        border-bottom: 2px solid v.$glass-bg;
+    }
 }

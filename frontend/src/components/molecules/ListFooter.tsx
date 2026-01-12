@@ -11,7 +11,7 @@ export default function ListFooter({ itemCount }: ListFooterProps) {
       <Text variant="secondary-text">
         {itemCount === 0
           ? 'Noch nichts auf der Liste. Füge z.B. "Butter" hinzu.'
-          : `Insgesamt ${itemCount} ${itemCount === 1 ? 'Artikel' : 'Artikel'}`}
+          : `Offen: ${itemCount} / Gesamt: ${itemCount}`}
       </Text>
     </div>
   );
