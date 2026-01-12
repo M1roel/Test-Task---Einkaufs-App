@@ -2,16 +2,17 @@ import './ListFooter.scss';
 import Text from '../atoms/Text';
 
 type ListFooterProps = {
-  itemCount: number;
+  openCount: number;
+  totalCount: number;
 };
 
-export default function ListFooter({ itemCount }: ListFooterProps) {
+export default function ListFooter({ openCount, totalCount }: ListFooterProps) {
   return (
     <div className="list-footer">
       <Text variant="secondary-text">
-        {itemCount === 0
-          ? 'Noch nichts auf der Liste. Füge z.B. "Butter" hinzu.'
-          : `Offen: ${itemCount} / Gesamt: ${itemCount}`}
+        {totalCount === 0
+          ? 'Nichts auf der Liste. Füge z.B. "Butter" hinzu.'
+          : `Offen: ${openCount} / Gesamt: ${totalCount}`}
       </Text>
     </div>
   );

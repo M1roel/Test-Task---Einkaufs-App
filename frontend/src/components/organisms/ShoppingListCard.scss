@@ -13,7 +13,8 @@
     justify-content: space-between;
     max-width: 1200px;
     min-height: 600px;
-    padding: 16px;
+
+    padding: 1rem;
 
     h2 {
         width: 100%;
@@ -22,7 +23,20 @@
 
 .shopping-list-main {
     display: flex;
-    flex-direction: column;
     flex: 1;
+    flex-direction: column;
     justify-content: space-between;
+}
+ 
+.shopping-list-items-main {
+    flex: 1;
+    margin-top: 1.5rem;
+    max-height: 350px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    width: 100%;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }

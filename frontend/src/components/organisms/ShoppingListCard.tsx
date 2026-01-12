@@ -21,7 +21,13 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
     { id: 'demo-1', name: 'Käse', checked: false },
     { id: 'demo-2', name: 'Wurst', checked: false },
     { id: 'demo-3', name: 'Butter', checked: false },
-    { id: 'demo-4', name: 'Brot', checked: false }
+    { id: 'demo-4', name: 'Brot', checked: false },
+    { id: 'demo-5', name: 'Toilettenpapier', checked: false },
+    { id: 'demo-6', name: 'Wasser', checked: false },
+    { id: 'demo-7', name: 'Eis', checked: false },
+    { id: 'demo-8', name: 'Schokolade', checked: false },
+    { id: 'demo-9', name: 'Bohnen', checked: false },
+    { id: 'demo-10', name: 'Paprika', checked: false },
   ]);
 
   const handleAddItem = (name: string) => {
@@ -53,6 +59,7 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
           buttonText="Hinzufügen"
           onSubmit={handleAddItem}
         />
+        <div className="shopping-list-items-main">
           <div className="shopping-list-items">
             {items.map((item) => (
               <ShoppingListItem
@@ -65,7 +72,11 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
               />
             ))}
           </div>
-        <ListFooter itemCount={items.length} />
+        </div>
+        <ListFooter 
+          openCount={items.filter(item => !item.checked).length}
+          totalCount={items.length}
+        />
       </section>
     </div>
   );

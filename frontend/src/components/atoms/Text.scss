@@ -13,3 +13,12 @@ p, span {
   color: v.$text-secondary;
   font-size: 1rem;
 }
+
+.item-unchecked {
+  color: v.$text-primary;
+}
+
+.item-checked {
+  color: v.$text-secondary;
+  text-decoration: line-through;
+}
