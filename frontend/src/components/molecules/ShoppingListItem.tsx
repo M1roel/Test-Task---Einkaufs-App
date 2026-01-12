@@ -1,4 +1,4 @@
-
+import './ShoppingListItem.scss';
 import Checkbox from '../atoms/Checkbox';
 import Text from '../atoms/Text';
 import Button from '../atoms/Button';
@@ -28,7 +28,7 @@ export default function ShoppingListItem({
       <Text variant={checked ? 'item-checked' : 'item-unchecked'}>{name}</Text>
       <Button
         type="button"
-        variant="danger"
+        variant="primary-btn"
         onClick={() => onDelete(id)}
       >
         Delete

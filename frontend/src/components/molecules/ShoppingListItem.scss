@@ -1,2 +1,11 @@
 @use '../../styles/variables' as v;
 
+.shopping-list-item {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height: 36px;
+    margin: 8px 0;
+    width: 100%;
+}

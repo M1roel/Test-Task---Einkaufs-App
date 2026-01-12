@@ -2,6 +2,8 @@ import './ShoppingListCard.scss';
 import Headline from '../atoms/Headline';
 import AddItemForm from '../molecules/AddItemForm';
 import ShoppingListItem from '../molecules/ShoppingListItem';
+import Text from '../atoms/Text';
+import ListFooter from '../molecules/ListFooter';
 import { useState } from 'react';
 
 type ShoppingListCardProps = {
@@ -15,7 +17,12 @@ type ShoppingItem = {
 };
 
 export default function ShoppingListCard({ title }: ShoppingListCardProps) {
-  const [items, setItems] = useState<ShoppingItem[]>([]);
+  const [items, setItems] = useState<ShoppingItem[]>([
+    { id: 'demo-1', name: 'Käse', checked: false },
+    { id: 'demo-2', name: 'Wurst', checked: false },
+    { id: 'demo-3', name: 'Butter', checked: false },
+    { id: 'demo-4', name: 'Brot', checked: false },
+  ]);
 
   const handleAddItem = (name: string) => {
     const newItem: ShoppingItem = {
@@ -28,9 +35,7 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
 
   const handleToggleItem = (id: string, checked: boolean) => {
     setItems((prevItems) =>
-      prevItems.map((item) =>
-        item.id === id ? { ...item, checked } : item
-      )
+      prevItems.map((item) => (item.id === id ? { ...item, checked } : item)),
     );
   };
 
@@ -41,26 +46,29 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
   return (
     <div className="shopping-list-card">
       <Headline variant="h2">{title}</Headline>
-
-      <AddItemForm
-        name="new-item"
-        placeholder="Neues Produkt…"
-        buttonText="Hinzufügen"
-        onSubmit={handleAddItem}
-      />
-
-      <div className="shopping-list-items">
-        {items.map((item) => (
-          <ShoppingListItem
-            key={item.id}
-            id={item.id}
-            name={item.name}
-            checked={item.checked}
-            onToggle={handleToggleItem}
-            onDelete={handleDeleteItem}
-          />
-        ))}
-      </div>
+      <section className="shopping-list-main">
+        <AddItemForm
+          name="new-item"
+          placeholder="Neues Produkt hinzufügen..."
+          buttonText="Hinzufügen"
+          onSubmit={handleAddItem}
+        />
+        <section className="shopping-list-items-section">
+          <div className="shopping-list-items">
+            {items.map((item) => (
+              <ShoppingListItem
+                key={item.id}
+                id={item.id}
+                name={item.name}
+                checked={item.checked}
+                onToggle={handleToggleItem}
+                onDelete={handleDeleteItem}
+              />
+            ))}
+          </div>
+        </section>
+        <ListFooter itemCount={items.length} />
+      </section>
     </div>
   );
 }

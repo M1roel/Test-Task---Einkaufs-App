@@ -2,7 +2,7 @@
 
 input {
   border: 2px solid v.$border;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 1rem;
   padding: 8px;
 
@@ -12,7 +12,10 @@ input {
 }
 
 .primary-input {
-  border-color: v.$primary;
+  background-color: v.$glass-bg;
+  border: none;
+  color: v.$text-primary;
+  margin-right: 6px;
 }
 
 .secondary-input {
