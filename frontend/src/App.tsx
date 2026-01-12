@@ -9,7 +9,6 @@ function App() {
 
   return (
     <div>
-      <Text variant="primary-text">Hello, world!</Text>
       <ShoppingListCard title="Einkaufsliste" />
     </div>
   );
