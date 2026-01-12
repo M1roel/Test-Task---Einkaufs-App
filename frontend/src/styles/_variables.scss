@@ -1,15 +1,15 @@
 // Hauptfarben
-$primary:      #5a7cff;   // Dezentes Blau für Buttons, Akzente
-$accent:       #3ec6a8;   // Sanftes Türkis für Highlights
-$secondary:    #e57373;   // Mildes Rot für Warnungen
+$primary:      #5a7cff;
+$accent:       #3ec6a8;
+$secondary:    #e57373;
 
 // Hintergrund & Flächen
-$background:   #20232a;   // Haupt-Hintergrund (dunkel, weniger hart)
-$surface:      #282c34;   // Karten, Panels
+$background:   #20232a;
+$surface:      #282c34;
 
 // Textfarben
-$text-primary:   #f5f6fa;   // Standard-Text (hell, aber nicht reinweiß)
-$text-secondary: #b0b3b8;   // Sekundärtext, Hinweise
+$text-primary:   #f5f6fa;
+$text-secondary: #b0b3b8;
 
 // Statusfarben
 $error:   #e57373;
@@ -23,3 +23,40 @@ $shadow:  0 2px 12px 0 rgba(90,124,255,0.08);
 $glass-blur:  12px;
 $glass-bg:    rgba(255,255,255,0.03);
 $glass-border: rgba(255,255,255,0.10);
+
+/*Web3 Colors*/
+$web3-primary: #5F57FF;
+$web3-primary-alpha: rgba(95, 87, 255, 0.25);
+$web3-primary-hover: #3D37CE;
+$web3-primary-hover-alpha: rgba(61, 55, 206, 0.25);
+$web3-secondary: #3AB4FF;
+$web3-secondary-alpha: rgba(58, 180, 255, 0.25);
+$web3-secondary-hover: #1085C8;
+$web3-secondary-hover-alpha: rgba(16, 133, 200, 0.25);
+$web3-success: #41E8A1;
+$web3-success-alpha: rgba(65, 232, 161, 0.25);
+$web3-success-hover: #1FB07B;
+$web3-success-hover-alpha: rgba(31, 176, 123, 0.25);
+$web3-warning: #FFC85A;
+$web3-warning-alpha: rgba(255, 200, 90, 0.25);
+$web3-warning-hover: #ECA63D;
+$web3-warning-hover-alpha: rgba(236, 166, 61, 0.25);
+$web3-error: #FF6B7D;
+$web3-error-alpha: rgba(255, 107, 125, 0.25);
+$web3-error-hover: #D64556;
+$web3-error-hover-alpha: rgba(214, 69, 86, 0.25);
+$web3-info: #6DE1FF;
+$web3-info-alpha: rgba(109, 225, 255, 0.25);
+$web3-info-hover: #3AB4FF;
+$web3-info-hover-alpha: rgba(58, 180, 255, 0.25);
+
+/*Dark Background*/
+$bg-dark: #020619;
+$bg-layer: #070D25;
+$bg-layer-alpha-10: rgba(7, 13, 37, 0.1);
+$bg-layer-alpha-60: rgba(7, 13, 37, 0.6);
+$bg-panel: #252A3D;
+$bg-primary-layer: #38366C;
+$bg-primary-layer-alpha-10: rgba(56, 54, 108, 0.1);
+$bg-neutral: #727385;
+$bg-light: #BCB6C5;

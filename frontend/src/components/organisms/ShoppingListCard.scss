@@ -1,0 +1,21 @@
+@use '../../styles/variables' as v;
+
+.shopping-list-card {
+    align-items: center;
+    background: radial-gradient(circle at -30% -10%, v.$web3-secondary-alpha, transparent 35%),
+		radial-gradient(circle at 50% 130%, v.$web3-success-alpha, transparent 35%),
+		linear-gradient(135deg, v.$bg-layer-alpha-60 0%, rgba(35, 35, 42, 0.9) 100%);
+    border: 2px solid v.$glass-border;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-width: 1200px;
+    min-height: 600px;
+    padding: 16px;
+}
+
+h2 {
+    justify-content: flex-start;
+    width: 100%;
+}

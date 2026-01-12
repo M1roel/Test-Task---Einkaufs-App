@@ -5,6 +5,10 @@ input {
   border-radius: 8px;
   font-size: 1rem;
   padding: 8px;
+
+  &:focus {
+    outline: none;
+  }
 }
 
 .primary-input {

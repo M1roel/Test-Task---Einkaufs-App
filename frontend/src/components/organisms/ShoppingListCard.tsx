@@ -1,0 +1,66 @@
+import './ShoppingListCard.scss';
+import Headline from '../atoms/Headline';
+import AddItemForm from '../molecules/AddItemForm';
+import ShoppingListItem from '../molecules/ShoppingListItem';
+import { useState } from 'react';
+
+type ShoppingListCardProps = {
+  title: string;
+};
+
+type ShoppingItem = {
+  id: string;
+  name: string;
+  checked: boolean;
+};
+
+export default function ShoppingListCard({ title }: ShoppingListCardProps) {
+  const [items, setItems] = useState<ShoppingItem[]>([]);
+
+  const handleAddItem = (name: string) => {
+    const newItem: ShoppingItem = {
+      id: Date.now().toString(),
+      name,
+      checked: false,
+    };
+    setItems((prevItems) => [...prevItems, newItem]);
+  };
+
+  const handleToggleItem = (id: string, checked: boolean) => {
+    setItems((prevItems) =>
+      prevItems.map((item) =>
+        item.id === id ? { ...item, checked } : item
+      )
+    );
+  };
+
+  const handleDeleteItem = (id: string) => {
+    setItems((prevItems) => prevItems.filter((item) => item.id !== id));
+  };
+
+  return (
+    <div className="shopping-list-card">
+      <Headline variant="h2">{title}</Headline>
+
+      <AddItemForm
+        name="new-item"
+        placeholder="Neues Produkt…"
+        buttonText="Hinzufügen"
+        onSubmit={handleAddItem}
+      />
+
+      <div className="shopping-list-items">
+        {items.map((item) => (
+          <ShoppingListItem
+            key={item.id}
+            id={item.id}
+            name={item.name}
+            checked={item.checked}
+            onToggle={handleToggleItem}
+            onDelete={handleDeleteItem}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
