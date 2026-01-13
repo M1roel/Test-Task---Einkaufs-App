@@ -1,16 +1,132 @@
-# React + Vite
+# 🛒 Einkauf-App (Full Stack Demo)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Eine einfache Full-Stack-Webanwendung zum Verwalten einer Einkaufsliste.  
+Benutzer können Produkte hinzufügen, abhaken und löschen.
 
-Currently, two official plugins are available:
+Die App besteht aus:
+- **Frontend:** React + TypeScript
+- **Backend:** Node.js + Express
+- **Datenbank:** MongoDB (lokal oder per Docker)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Dieses Projekt ist bewusst so aufgebaut, dass es **lokal ohne Cloud-Services** lauffähig ist und von jedem reproduzierbar gestartet werden kann.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📦 Voraussetzungen
 
-## Expanding the ESLint configuration
+Bitte stelle sicher, dass folgende Software installiert ist:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Pflicht
+- **Node.js (empfohlen: LTS-Version)**  
+  👉 https://nodejs.org  
+  (npm ist automatisch enthalten)
+
+### Datenbank  
+Eine der beiden Optionen reicht aus.
+
+---
+
+## 🗄️ MongoDB einrichten
+
+### ✅ Option A: MongoDB mit Docker (empfohlen)
+
+Diese Option ist am einfachsten, wenn Docker installiert ist.
+
+```bash
+docker run -d \
+  --name shopping-mongo \
+  -p 27017:27017 \
+  mongo:7
+
+MongoDB läuft danach auf:
+
+mongodb://localhost:27017
+
+
+Docker-Container verwalten:
+
+docker stop shopping-mongo
+docker start shopping-mongo
+
+🧰 Option B: MongoDB lokal installieren
+
+Diese Option ist sinnvoll, wenn kein Docker verwendet wird.
+
+MongoDB Community Edition herunterladen
+👉 https://www.mongodb.com/try/download/community
+
+MongoDB starten
+
+Windows: läuft meist automatisch als Service
+
+macOS (Homebrew):
+
+brew services start mongodb-community
+
+
+Linux:
+
+sudo systemctl start mongod
+
+
+MongoDB ist anschließend erreichbar unter:
+
+mongodb://localhost:27017
+
+⚙️ Backend konfigurieren (Environment)
+
+Die Backend-Konfiguration erfolgt über eine .env Datei, die nicht im Repository enthalten ist.
+
+1️⃣ .env Datei anlegen
+cd backend
+cp .env.example .env
+
+2️⃣ Beispielinhalt der .env
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/shopping-app
+NODE_ENV=development
+
+
+⚠️ Hinweis:
+Die Datenbank shopping-app wird automatisch erstellt, sobald das Backend gestartet wird.
+
+🚀 Anwendung starten
+
+Backend und Frontend werden parallel in zwei Terminals gestartet.
+
+▶️ Terminal 1 – Backend starten
+cd backend
+npm install
+npm run dev
+
+
+Das Backend läuft auf:
+
+http://localhost:5000
+
+▶️ Terminal 2 – Frontend starten
+cd frontend
+npm install
+npm run dev
+
+
+Das Frontend läuft typischerweise auf:
+
+http://localhost:5173
+
+
+(Die exakte URL wird im Terminal ausgegeben.)
+
+🧪 Anwendung testen
+
+Öffne das Frontend im Browser
+👉 http://localhost:5173
+
+Gib einen Produktnamen ein
+z. B. Milch
+
+Klicke auf Hinzufügen
+
+Markiere einen Eintrag als erledigt
+
+Lösche einen Eintrag
