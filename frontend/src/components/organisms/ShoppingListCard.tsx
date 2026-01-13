@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createItem, deleteItem, getItems, updateItem, ShoppingItemDto } from '../../core/services/item';
 import './ShoppingListCard.scss';
 import Headline from '../atoms/Headline';
 import AddItemForm from '../molecules/AddItemForm';
@@ -10,43 +11,52 @@ type ShoppingListCardProps = {
   level?: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
-type ShoppingItem = {
-  id: string;
-  name: string;
-  checked: boolean;
-};
+type ShoppingItem = ShoppingItemDto;
 
 export default function ShoppingListCard({ title }: ShoppingListCardProps) {
-  const [items, setItems] = useState<ShoppingItem[]>([
-    { id: 'demo-1', name: 'Käse', checked: false },
-    { id: 'demo-2', name: 'Wurst', checked: false },
-    { id: 'demo-3', name: 'Butter', checked: false },
-    { id: 'demo-4', name: 'Brot', checked: false },
-    { id: 'demo-5', name: 'Toilettenpapier', checked: false },
-    { id: 'demo-6', name: 'Wasser', checked: false },
-    { id: 'demo-7', name: 'Eis', checked: false },
-    { id: 'demo-8', name: 'Schokolade', checked: false },
-    { id: 'demo-9', name: 'Bohnen', checked: false },
-    { id: 'demo-10', name: 'Paprika', checked: false },
-  ]);
+  const [items, setItems] = useState<ShoppingItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleAddItem = (name: string) => {
-    const newItem: ShoppingItem = {
-      id: Date.now().toString(),
-      name,
-      checked: false,
-    };
-    setItems((prevItems) => [...prevItems, newItem]);
+   useEffect(() => {
+    (async () => {
+      try {
+        setLoading(true);
+        const data = await getItems();
+        setItems(data);
+      } catch (e) {
+        setError('Fehler beim Laden');
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, []);
+
+  const handleAddItem = async (name: string) => {
+    try {
+      const created = await createItem(name);
+      setItems((prev) => [created, ...prev]);
+    } catch {
+      setError('Fehler beim Anlegen');
+    }
   };
 
-  const handleToggleItem = (id: string, checked: boolean) => {
-    setItems((prevItems) =>
-      prevItems.map((item) => (item.id === id ? { ...item, checked } : item)),
-    );
+  const handleToggleItem = async (id: string, bought: boolean) => {
+    try {
+      const updated = await updateItem(id, bought);
+      setItems((prev) => prev.map((it) => (it._id === id ? updated : it)));
+    } catch {
+      setError('Fehler beim Aktualisieren');
+    }
   };
 
-  const handleDeleteItem = (id: string) => {
-    setItems((prevItems) => prevItems.filter((item) => item.id !== id));
+  const handleDeleteItem = async (id: string) => {
+    try {
+      await deleteItem(id);
+      setItems((prev) => prev.filter((item) => item._id !== id));
+    } catch {
+      setError('Fehler beim Löschen');
+    }
   };
 
   return (
@@ -63,10 +73,10 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
           <div className="shopping-list-items">
             {items.map((item) => (
               <ShoppingListItem
-                key={item.id}
-                id={item.id}
+                key={item._id}
+                id={item._id}
                 name={item.name}
-                checked={item.checked}
+                checked={item.bought}
                 onToggle={handleToggleItem}
                 onDelete={handleDeleteItem}
               />
@@ -74,7 +84,7 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
           </div>
         </div>
         <ListFooter 
-          openCount={items.filter(item => !item.checked).length}
+          openCount={items.filter(item => !item.bought).length}
           totalCount={items.length}
         />
       </section>

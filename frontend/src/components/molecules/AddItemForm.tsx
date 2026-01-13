@@ -6,7 +6,7 @@ type AddItemFormProps = {
   name: string;
   placeholder?: string;
   buttonText?: string;
-  onSubmit: (value: string) => void;
+  onSubmit: (value: string) => void | Promise<void>;
 };
 
 export default function AddItemForm({
@@ -15,14 +15,14 @@ export default function AddItemForm({
   buttonText = 'Hinzufügen',
   onSubmit,
 }: AddItemFormProps) {
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const value = (form.elements.namedItem(name) as HTMLInputElement).value;
 
     if (!value.trim()) return;
 
-    onSubmit(value.trim());
+    await onSubmit(value.trim());
     form.reset();
   };
 
