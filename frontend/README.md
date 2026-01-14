@@ -12,6 +12,13 @@ Dieses Projekt ist bewusst so aufgebaut, dass es **lokal ohne Cloud-Services** l
 
 ---
 
+## Design Tokens (_variables.scss)
+- Enthält das Farb-/Theme-Set eines meiner bestehenden Projekte; die App nutzt Kernfarben (Primary/Accent/Surface/Text) plus Teile der erweiterten Palette (z. B. Glassmorphism, Web3-Varianten).
+- Zusätzliche Paletten (Status, Dark Layers, weitere Web3-States) stehen bereit für spätere Themes/States und können bei Bedarf aktiviert oder ausgedünnt werden.
+- Vorteil: Zentrale, erweiterbare Quelle für konsistente Styles und schnelle Theme-Anpassungen.
+
+---
+
 ## 📦 Voraussetzungen
 
 Bitte stelle sicher, dass folgende Software installiert ist:
@@ -52,28 +59,25 @@ Diese Option ist sinnvoll, wenn kein Docker verwendet wird.
 MongoDB Community Edition herunterladen
 👉 https://www.mongodb.com/try/download/community
 
-#### MongoDB starten
+#### MongoDB starten (lokal)
 
-
-**Windows:** 
+**Windows** 
 
 läuft meist automatisch als Service
 
-**macOS (Homebrew):**
+**macOS (Homebrew)**
 
 ```bash
 brew services start mongodb-community
 ```
 
-**Linux:**
+**Linux**
 
 ```bash
 sudo systemctl start mongod
 ```
 
-
 MongoDB ist anschließend erreichbar unter: `mongodb://localhost:27017`
-
 
 ## ⚙️ Backend konfigurieren (Environment)
 
@@ -94,9 +98,10 @@ MONGODB_URI=mongodb://localhost:27017/shopping-app
 NODE_ENV=development
 ```
 
-
 ### ⚠️ Hinweis:
 Die Datenbank shopping-app wird automatisch erstellt, sobald das Backend gestartet wird.
+
+---
 
 ## 🚀 Anwendung starten
 
@@ -112,7 +117,6 @@ npm run dev
 
 Das Backend läuft auf: `http://localhost:5000`
 
-
 ▶️ Terminal 2 – Frontend starten
 
 ```bash
@@ -123,8 +127,9 @@ npm run dev
 
 Das Frontend läuft typischerweise auf: `http://localhost:5173`
 
-
 (Die exakte URL wird im Terminal ausgegeben.)
+
+---
 
 ## 🧪 Anwendung testen
 
