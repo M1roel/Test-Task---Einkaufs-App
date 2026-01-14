@@ -9,8 +9,8 @@
     transition: background-color 0.125s ease;
 
     &--primary {    
-        background-color: v.$web3-primary;
         color: v.$text-primary;
+        background-color: v.$web3-primary;
 
         &:hover {
             background-color: v.$web3-primary-hover;
@@ -18,8 +18,8 @@
     }
 
     &--delete {
-        background-color: v.$glass-bg;
         color: v.$text-primary;
+        background-color: v.$glass-bg;
 
         &:hover {
             background-color: v.$web3-error-hover;

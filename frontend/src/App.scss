@@ -1,0 +1,16 @@
+@use './styles/variables' as v;
+
+.app-shell {
+    align-items: center;
+    display: flex;
+    height: 100dvh;
+    justify-content: center;
+	max-width: 1200px;
+	width: 100%;
+}
+
+@media (max-width: 640px) {
+	.app-shell {
+		padding: 1rem;
+	}
+}

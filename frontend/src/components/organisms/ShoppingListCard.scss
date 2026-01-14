@@ -9,11 +9,11 @@
     border-radius: 12px;
     display: flex;
     flex-direction: column;
-    height: auto;
     justify-content: space-between;
     max-width: 1200px;
     min-height: 600px;
-    padding: 1rem;
+    gap: 1rem;
+    padding: clamp(1rem, 2vw, 1.75rem);
 
     h2 {
         width: 100%;
@@ -29,7 +29,7 @@
     &__items-container {
         flex: 1;
         margin-top: 1.5rem;
-        max-height: 350px;
+        max-height: min(50vh, 350px);
         overflow-y: auto;
         scrollbar-width: none;
         width: 100%;
@@ -37,5 +37,17 @@
         &::-webkit-scrollbar {
             display: none;
         }
+    }
+}
+
+@media (max-width: 768px) {
+    .shopping-list-card {
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    .shopping-list-card__items-container {
+        margin-top: 1rem;
+        max-height: min(45vh, 280px);
     }
 }

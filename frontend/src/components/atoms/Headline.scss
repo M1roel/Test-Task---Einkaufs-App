@@ -5,6 +5,18 @@ h1, h2, h3, h4, h5, h6 {
   font-family: 'Nunito', sans-serif;
 }
 
+h1 {
+  font-size: clamp(1.9rem, 2vw + 1rem, 2.6rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 1.5vw + 0.9rem, 2.1rem);
+}
+
+h3 {
+  font-size: clamp(1.3rem, 1.2vw + 0.8rem, 1.7rem);
+}
+
 .secondary-headline {
   color: v.$text-secondary;
 }

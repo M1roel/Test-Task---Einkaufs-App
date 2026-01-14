@@ -4,7 +4,9 @@
   border: 2px solid v.$border;
   border-radius: 4px;
   font-size: 1rem;
+  min-width: 0;
   padding: 0.5rem;
+  width: 100%;
 
   &:focus {
     outline: none;
@@ -14,10 +16,17 @@
     background-color: v.$glass-bg;
     border: none;
     color: v.$text-primary;
-    margin-right: 6px;
+    flex: 1 1 200px;
   }
 
   &--secondary {
     border-color: v.$secondary;
+  }
+}
+
+@media (max-width: 640px) {
+  .input {
+    font-size: 0.95rem;
+    padding: 0.45rem;
   }
 }
