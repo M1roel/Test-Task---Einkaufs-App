@@ -1,4 +1,4 @@
-# 🛒 Einkauf-App (Full Stack Demo)
+# Einkauf-App (Full Stack Demo)
 
 Eine einfache Full-Stack-Webanwendung zum Verwalten einer Einkaufsliste.  
 Benutzer können Produkte hinzufügen, abhaken und löschen.
@@ -21,9 +21,6 @@ Bitte stelle sicher, dass folgende Software installiert ist:
   👉 https://nodejs.org  
   (npm ist automatisch enthalten)
 
-### Datenbank  
-Eine der beiden Optionen reicht aus.
-
 ---
 
 ## 🗄️ MongoDB einrichten
@@ -37,93 +34,103 @@ docker run -d \
   --name shopping-mongo \
   -p 27017:27017 \
   mongo:7
+```
 
-MongoDB läuft danach auf:
-
-mongodb://localhost:27017
-
+MongoDB läuft danach auf: `mongodb://localhost:27017`
 
 Docker-Container verwalten:
 
+```bash
 docker stop shopping-mongo
 docker start shopping-mongo
+```
 
-🧰 Option B: MongoDB lokal installieren
+### 🧰 Option B: MongoDB lokal installieren
 
 Diese Option ist sinnvoll, wenn kein Docker verwendet wird.
 
 MongoDB Community Edition herunterladen
 👉 https://www.mongodb.com/try/download/community
 
-MongoDB starten
+#### MongoDB starten
 
-Windows: läuft meist automatisch als Service
 
-macOS (Homebrew):
+**Windows:** 
 
+läuft meist automatisch als Service
+
+**macOS (Homebrew):**
+
+```bash
 brew services start mongodb-community
+```
 
+**Linux:**
 
-Linux:
-
+```bash
 sudo systemctl start mongod
+```
 
 
-MongoDB ist anschließend erreichbar unter:
+MongoDB ist anschließend erreichbar unter: `mongodb://localhost:27017`
 
-mongodb://localhost:27017
 
-⚙️ Backend konfigurieren (Environment)
+## ⚙️ Backend konfigurieren (Environment)
 
 Die Backend-Konfiguration erfolgt über eine .env Datei, die nicht im Repository enthalten ist.
 
 1️⃣ .env Datei anlegen
+
+```bash
 cd backend
 cp .env.example .env
+```
 
 2️⃣ Beispielinhalt der .env
+
+```env
 PORT=5000
 MONGODB_URI=mongodb://localhost:27017/shopping-app
 NODE_ENV=development
+```
 
 
-⚠️ Hinweis:
+### ⚠️ Hinweis:
 Die Datenbank shopping-app wird automatisch erstellt, sobald das Backend gestartet wird.
 
-🚀 Anwendung starten
+## 🚀 Anwendung starten
 
 Backend und Frontend werden parallel in zwei Terminals gestartet.
 
 ▶️ Terminal 1 – Backend starten
+
+```bash
 cd backend
 npm install
 npm run dev
+```
 
+Das Backend läuft auf: `http://localhost:5000`
 
-Das Backend läuft auf:
-
-http://localhost:5000
 
 ▶️ Terminal 2 – Frontend starten
+
+```bash
 cd frontend
 npm install
 npm run dev
+```
 
-
-Das Frontend läuft typischerweise auf:
-
-http://localhost:5173
+Das Frontend läuft typischerweise auf: `http://localhost:5173`
 
 
 (Die exakte URL wird im Terminal ausgegeben.)
 
-🧪 Anwendung testen
+## 🧪 Anwendung testen
 
-Öffne das Frontend im Browser
-👉 http://localhost:5173
+Öffne das Frontend im Browser unter: `http://localhost:5173`
 
-Gib einen Produktnamen ein
-z. B. Milch
+Gib einen Produktnamen ein (z. B. Butter)
 
 Klicke auf Hinzufügen
 
