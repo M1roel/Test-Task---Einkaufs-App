@@ -125,9 +125,7 @@ npm install
 npm run dev
 ```
 
-Das Frontend läuft typischerweise auf: `http://localhost:5173`
-
-(Die exakte URL wird im Terminal ausgegeben.)
+Das Frontend läuft auf: `http://localhost:5173`
 
 ---
 
