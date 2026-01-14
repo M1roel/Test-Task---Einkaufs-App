@@ -12,6 +12,13 @@ Dieses Projekt ist bewusst so aufgebaut, dass es **lokal ohne Cloud-Services** l
 
 ---
 
+### 🎨 UI & Styling
+
+Es werden **keine externen UI-Bibliotheken** (z. B. Material UI, Ant Design, Bootstrap) verwendet.  
+Das Styling basiert auf einem **eigenen Atomic-Design-Ansatz** mit zentralen **Design Tokens** (`_variables.scss`).
+
+---
+
 ## Design Tokens (_variables.scss)
 - Enthält das Farb-/Theme-Set eines meiner bestehenden Projekte; die App nutzt Kernfarben (Primary/Accent/Surface/Text) plus Teile der erweiterten Palette (z. B. Glassmorphism, Web3-Varianten).
 - Zusätzliche Paletten (Status, Dark Layers, weitere Web3-States) stehen bereit für spätere Themes/States und können bei Bedarf aktiviert oder ausgedünnt werden.
