@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { createItem, deleteItem, getItems, updateItem, ShoppingItemDto } from '../../core/services/item';
+import {
+  createItem,
+  deleteItem,
+  getItems,
+  updateItem,
+  ShoppingItemDto,
+} from '../../core/services/item';
 import './ShoppingListCard.scss';
 import Headline from '../atoms/Headline';
 import AddItemForm from '../molecules/AddItemForm';
@@ -18,7 +24,7 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-   useEffect(() => {
+  useEffect(() => {
     (async () => {
       try {
         setLoading(true);
@@ -83,8 +89,8 @@ export default function ShoppingListCard({ title }: ShoppingListCardProps) {
             ))}
           </div>
         </div>
-        <ListFooter 
-          openCount={items.filter(item => !item.bought).length}
+        <ListFooter
+          openCount={items.filter((item) => !item.bought).length}
           totalCount={items.length}
         />
       </section>
